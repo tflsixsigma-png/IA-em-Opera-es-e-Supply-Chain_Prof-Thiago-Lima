@@ -4,33 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caso · Sessão 1</title>
-<meta name="description" content="Mini caso da Sessão 1 do Seminário IA aplicada a Operações, Processos e Supply Chain (COPPEAD/UFRJ).">
+<meta name="description" content="Caso de aula da Sessão 1 do Seminário IA aplicada a Operações, Processos e Supply Chain (COPPEAD/UFRJ): Rede Horizonte, três propostas e orçamento para uma.">
 <link rel="stylesheet" href="caso.css">
 </head>
 <body>
 <header><div>
   <div class="eb">Seminário IA em Operações · Sessão 1 · caso de aula</div>
-  <h1>Três propostas na mesma semana</h1>
-  <p class="t">Leitura individual: 3 minutos. Depois, escolha um lado.</p>
+  <h1>Três propostas, orçamento para uma</h1>
+  <p class="t">Leitura individual: 5 minutos. No fim, três passos.</p>
 </div></header>
 <main>
 <div class="fict">Caso fictício · empresa e números inventados</div>
-<p>Marina é diretora de supply chain da <b>Rede Horizonte</b>, uma rede de farmácias com 240 lojas. Na mesma semana, três fornecedores pedem uma reunião.</p>
-<ul>
-<li>O primeiro vende previsão de demanda. O slide principal diz: <b>“92% de acurácia”</b>.</li>
-<li>O segundo vende reabastecimento automático das lojas. Promete <b>“até 30% menos perdas”</b> por vencimento.</li>
-<li>O terceiro vende um agente que <b>negocia sozinho</b> com centenas de pequenos fornecedores, sem comprador no meio.</li>
-</ul>
-<p>Os três têm casos de clientes, logotipos conhecidos e demonstrações impressionantes. Marina terá trinta minutos no comitê de investimento para recomendar um, dois, três ou nenhum.</p>
-<p>Ela não precisa saber como os modelos funcionam por dentro. Precisa saber <i>onde</i> cada solução entra na operação, <i>quem</i> mediu cada número e <i>o que</i> pode dar errado depois da assinatura.</p>
-<div class="q">
-  <div class="eb">Sua posição</div>
-  <h2>Você aprova alguma das três propostas hoje?</h2>
-  <div class="opt"><b>A</b><span>Sim. Esperar também custa, e o concorrente não espera.</span></div>
-  <div class="opt"><b>B</b><span>Não. Falta saber quem mediu cada número.</span></div>
+
+<p>Marina é diretora de supply chain da <b>Rede Horizonte</b>, uma rede de farmácias. Na mesma semana, três fornecedores de IA pedem uma reunião. O orçamento deste ano paga <b>uma</b> proposta. Marina tem trinta minutos no comitê de investimento para dizer qual.</p>
+
+<h2 class="sec">A Rede Horizonte hoje</h2>
+<table class="sit">
+<tr><td>Tamanho</td><td>240 lojas, 2 centros de distribuição, faturamento de R$ 1,2 bilhão por ano</td></tr>
+<tr><td>Ruptura</td><td>8% dos itens procurados não estão na prateleira</td></tr>
+<tr><td>Perdas por vencimento</td><td>1,8% do faturamento, cerca de R$ 21,6 milhões por ano</td></tr>
+<tr><td>Quem faz o pedido da loja</td><td>O gerente de cada loja, duas vezes por semana, pela experiência e por uma planilha</td></tr>
+<tr><td>Quem negocia com fornecedores</td><td>Seis compradores, para cerca de 900 fornecedores. Os 700 pequenos somam 15% das compras e nunca são renegociados: falta tempo</td></tr>
+</table>
+
+<h2 class="sec">As três propostas</h2>
+
+<div class="ficha"><h3><b>1</b> · Previsão de demanda</h3><dl>
+<dt>O que entrega</dt><dd>Toda semana, uma tela com a previsão de venda de cada item em cada loja.</dd>
+<dt>Promessa</dt><dd>“92% de acurácia.”</dd>
+<dt>Quem mediu</dt><dd>O próprio fornecedor, em outra rede, no total da rede.</dd>
+<dt>Custo e prazo</dt><dd>R$ 0,9 milhão por ano. Três meses para implantar.</dd>
+<dt>O que acontece na loja</dt><dd>O gerente continua fazendo o pedido, agora com a previsão ao lado. Pode segui-la ou não.</dd>
+</dl></div>
+
+<div class="ficha"><h3><b>2</b> · Reabastecimento automático</h3><dl>
+<dt>O que entrega</dt><dd>O pedido de cada loja, calculado e enviado ao centro de distribuição pelo sistema.</dd>
+<dt>Promessa</dt><dd>“Até 30% menos perdas por vencimento.” Se cumprir, cerca de R$ 6,5 milhões por ano.</dd>
+<dt>Quem mediu</dt><dd>Um cliente do fornecedor, comparando o ano anterior com o ano seguinte.</dd>
+<dt>Custo e prazo</dt><dd>R$ 2,4 milhões por ano. Nove meses para implantar.</dd>
+<dt>O que acontece na loja</dt><dd>O gerente deixa de fazer o pedido. Só pode pedir uma exceção, com justificativa. O diretor comercial já avisou: “os gerentes não vão aceitar”.</dd>
+</dl></div>
+
+<div class="ficha"><h3><b>3</b> · Agente de negociação</h3><dl>
+<dt>O que entrega</dt><dd>Acordos fechados com os 700 pequenos fornecedores, por um agente de IA que negocia por mensagem.</dd>
+<dt>Promessa</dt><dd>“Economia média de 3% nos contratos negociados.” Se cumprir, cerca de R$ 3,6 milhões por ano.</dd>
+<dt>Quem mediu</dt><dd>O fornecedor e um cliente, em artigo assinado pelos dois.</dd>
+<dt>Custo e prazo</dt><dd>R$ 1,5 milhão por ano. Seis meses para implantar.</dd>
+<dt>O que acontece em compras</dt><dd>Nenhum comprador participa da negociação. Antes de ligar o agente, alguém precisa escrever até onde ele pode ceder em preço, prazo e volume.</dd>
+</dl></div>
+
+<p class="regra"><b>Regra do caso.</b> Marina decide com o que está nesta página. Se você acha que falta um dado, anote a <b>única</b> pergunta que faria, e a qual fornecedor.</p>
+
+<div class="passo">
+  <div class="eb">Passo 1 · está no texto</div>
+  <h2>Em cada proposta, quem toma a decisão final?</h2>
+  <fieldset><legend>1 · Previsão de demanda</legend>
+    <label><input type="radio" name="p1" value="g"> Gerente de loja</label><label><input type="radio" name="p1" value="c"> Comprador</label><label><input type="radio" name="p1" value="s"> O sistema</label></fieldset>
+  <fieldset><legend>2 · Reabastecimento automático</legend>
+    <label><input type="radio" name="p2" value="g"> Gerente de loja</label><label><input type="radio" name="p2" value="c"> Comprador</label><label><input type="radio" name="p2" value="s"> O sistema</label></fieldset>
+  <fieldset><legend>3 · Agente de negociação</legend>
+    <label><input type="radio" name="p3" value="g"> Gerente de loja</label><label><input type="radio" name="p3" value="c"> Comprador</label><label><input type="radio" name="p3" value="s"> O sistema</label></fieldset>
 </div>
-<p class="fim">Escolheu? Vire o celular para baixo. O voto é de mãos levantadas, na sala.</p>
+
+<div class="passo">
+  <div class="eb">Passo 2 · sua escolha</div>
+  <h2>Com orçamento para uma só, qual você escolhe?</h2>
+  <fieldset>
+    <label><input type="radio" name="esc" value="1"> 1 · Previsão</label><label><input type="radio" name="esc" value="2"> 2 · Reabastecimento</label><label><input type="radio" name="esc" value="3"> 3 · Agente</label></fieldset>
+</div>
+
+<div class="passo">
+  <div class="eb">Passo 3 · o que importa</div>
+  <h2>O que tem de mudar na Rede Horizonte para a sua escolha dar resultado?</h2>
+  <label for="muda" style="display:block;margin:0 0 6px">Uma frase. Pense em quem decide e em quem age.</label>
+  <textarea id="muda" rows="3"></textarea>
+</div>
+
+<p class="fim">Pronto? Vire o celular para baixo. O voto é de mãos levantadas, na sala, e você vai dizer a sua frase do passo 3.</p>
 </main>
-<footer>Prof. Dr. Thiago Lima · COPPEAD/UFRJ · <a href="../leituras/leitura-sessao-1.html">Leitura 1</a> · <a href="../">página do seminário</a></footer>
+<footer>As respostas ficam só no seu aparelho; nada é enviado. Prof. Dr. Thiago Lima · COPPEAD/UFRJ · <a href="../leituras/leitura-sessao-1.html">Leitura 1</a> · <a href="../">página do seminário</a></footer>
 </body>
 </html>
