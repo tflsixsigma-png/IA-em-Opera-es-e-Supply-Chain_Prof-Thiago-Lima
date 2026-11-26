@@ -1,0 +1,22 @@
+/* Mini casos de aula: uma tela, leitura de 2 a 3 minutos no celular, alto contraste */
+:root{--navy:#0a1628;--gold:#c9a84c;--golddk:#7a5f12;--cream:#f7f3ec;--paper:#fffdf8;--ink:#141b26;--line:#d6cdbb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Carlito,Calibri,"Segoe UI",Arial,sans-serif;font-size:19px;line-height:1.5}
+header{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold);padding:22px 18px 18px}
+header .eb{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+header h1{font-family:Caladea,Georgia,serif;font-size:30px;line-height:1.12;margin:8px 0 0}
+header .t{margin:10px 0 0;font-size:16px;color:#e8e2d4}
+main{max-width:720px;margin:0 auto;padding:18px 18px 40px}
+header>div{max-width:720px;margin:0 auto}
+p{margin:0 0 14px}
+ul{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:8px}
+.fict{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:12px;letter-spacing:.08em;color:#8f1d21;text-transform:uppercase;margin-bottom:12px}
+.q{background:var(--navy);color:#fff;padding:18px;margin-top:22px}
+.q .eb{font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.q h2{font-family:Caladea,Georgia,serif;font-size:26px;line-height:1.15;margin:8px 0 14px;color:#fff}
+.opt{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;border-top:1px solid #47566f;padding:10px 0}
+.opt b{font-family:Caladea,Georgia,serif;font-size:28px;color:var(--gold);line-height:1}
+.fim{margin-top:18px;border-left:5px solid var(--gold);background:var(--paper);padding:12px 14px;font-weight:bold;color:var(--navy)}
+footer{max-width:720px;margin:0 auto;padding:0 18px 30px;font-size:14px;color:#3a4352}
+footer a{color:var(--golddk)}
