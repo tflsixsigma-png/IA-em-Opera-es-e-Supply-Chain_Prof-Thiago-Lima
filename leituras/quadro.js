@@ -90,16 +90,11 @@
   <div class="qz-auto" id="qz-auto"></div>
   <div class="qz-an">
     <h3>Leitura do quadro</h3>
-    <label>1 · Onde se concentram os post-its, e por quê?<textarea id="an-concentra" rows="2"></textarea></label>
-    <label>2 · Que células vazias chamam atenção?<textarea id="an-vazio" rows="2"></textarea></label>
-    <label>3 · O que vocês usam sem saber se funciona? O que isso diz sobre como a empresa mede?<textarea id="an-naosabe" rows="2"></textarea></label>
+    <div class="qz-read"><p>Conversem no grupo e levem as respostas para o debate com a turma. Não é preciso escrever.</p><ol><li>Onde se concentram os post-its, e por quê?</li><li>Que células vazias chamam atenção?</li><li>O que vocês usam sem saber se funciona?</li></ol></div>
     <h3>Escolha do grupo</h3>
-    <label>4 · Problema escolhido para as Sessões 2 e 3<select id="an-escolhido"></select></label>
+    <label>Problema escolhido para as Sessões 2 e 3<select id="an-escolhido"></select></label>
     <label>Por que esse?<textarea id="an-porque" rows="2"></textarea></label>
-    <label>5 · Caso real parecido no mapa conceitual<input id="an-caso" type="text" placeholder="ex.: Zara, ECCO, M5, Instacart…"></label>
-    <label>6 · Mecanismo de falha que ameaça a escolha<select id="an-mec"><option value="">—</option>${MECS.map(m => `<option>${esc(m)}</option>`).join('')}<option value="outro">Outro</option></select></label>
-    <label id="an-mecOutro-w" hidden>Qual?<input id="an-mecOutro" type="text"></label>
-    <label>7 · A pergunta que o grupo ainda não sabe responder<textarea id="an-pergunta" rows="2"></textarea></label>
+    <label>A pergunta que o grupo ainda não sabe responder<textarea id="an-pergunta" rows="2"></textarea></label>
   </div>
   <div class="qz-exp">
     <button type="button" class="qz-b" id="qz-pdf">Baixar PDF</button>
@@ -180,15 +175,10 @@
   $('#qz-grupo').value = S.grupo; $('#qz-integ').value = S.integrantes;
   $('#qz-grupo').addEventListener('change', e => { S.grupo = e.target.value; save(); });
   $('#qz-integ').addEventListener('input', e => { S.integrantes = e.target.value; save(); });
-  ['concentra', 'vazio', 'naosabe', 'porque', 'caso', 'mecOutro', 'pergunta'].forEach(k => {
+  ['porque', 'pergunta'].forEach(k => {
     const el = $('#an-' + k); el.value = S.an[k] || '';
     el.addEventListener('input', () => { S.an[k] = el.value; save(); });
   });
-  const mec = $('#an-mec');
-  mec.value = S.an.mec || '';
-  const syncMec = () => { $('#an-mecOutro-w').hidden = mec.value !== 'outro'; };
-  syncMec();
-  mec.addEventListener('change', () => { S.an.mec = mec.value; syncMec(); save(); });
   $('#an-escolhido').addEventListener('change', e => { S.an.escolhido = e.target.value; save(); renderBoard(); });
 
   /* ---------- post-it ---------- */
@@ -246,7 +236,6 @@
 
   /* ---------- exportação ---------- */
   const chosen = () => S.notes.find(n => n.id === S.an.escolhido);
-  const mecTxt = () => S.an.mec === 'outro' ? (S.an.mecOutro || 'Outro') : S.an.mec;
   const today = () => new Date().toLocaleDateString('pt-BR');
   const fname = ext => `quadro-grupo-${S.grupo || 'x'}-sessao1.${ext}`;
   function download(name, text, type) {
@@ -266,15 +255,14 @@
       t += `| ${p} | ${m} | ${cl(n.oque)}${n.id === S.an.escolhido ? ' ★' : ''} | ${cl(n.dec)} | ${USA[usaOf(n)]} | ${cl(n.quem)} | ${funcTxt(n)} |\n`;
     })));
     t += `\n## Leitura automática\n\n- Células ocupadas: ${s.occ} de 30 (${s.empty} vazias)\n- Processo com mais post-its: ${s.topP}\n- Tipo de análise com mais post-its: ${s.topM}\n- Na empresa: já usamos ${s.usa} · não usamos ${s.nusa} · não sabemos se usamos ${s.ns}\n- Entre os que usamos, funciona? Sim, medido: ${s.medido} · Achamos que sim: ${s.acha} · Não sabemos: ${s.naosabe} · Não: ${s.nao}\n`;
-    t += `\n## Leitura do grupo\n\n1. Onde se concentram: ${S.an.concentra || '—'}\n2. Células vazias que chamam atenção: ${S.an.vazio || '—'}\n3. O que usamos sem saber se funciona: ${S.an.naosabe || '—'}\n`;
-    t += `\n## Escolha\n\n4. Problema escolhido: ${c ? `${c.proc} × ${c.mat} · ${c.oque}` : '—'}\n   - Decisão apoiada: ${c && c.dec ? c.dec : '—'}\n   - Na empresa: ${c ? USA[usaOf(c)] : '—'}\n   - Quem decide com ela: ${c && c.quem ? c.quem : '—'}\n   - Funciona? ${c ? funcTxt(c) : '—'}\n   - Por que esse: ${S.an.porque || '—'}\n5. Caso real parecido: ${S.an.caso || '—'}\n6. Mecanismo de falha: ${mecTxt() || '—'}\n7. Pergunta em aberto: ${S.an.pergunta || '—'}\n`;
+    t += `\n## Escolha\n\nProblema escolhido: ${c ? `${c.proc} × ${c.mat} · ${c.oque}` : '—'}\n   - Decisão apoiada: ${c && c.dec ? c.dec : '—'}\n   - Na empresa: ${c ? USA[usaOf(c)] : '—'}\n   - Quem decide com ela: ${c && c.quem ? c.quem : '—'}\n   - Funciona? ${c ? funcTxt(c) : '—'}\n   - Por que esse: ${S.an.porque || '—'}\nPergunta em aberto: ${S.an.pergunta || '—'}\n`;
     return t;
   }
   function assistantText() {
     const c = chosen();
     return `Somos o Grupo ${S.grupo || '[n]'} e vamos começar a Sessão 2. Problema escolhido no quadro da Sessão 1:\n` +
       `- Processo e tipo de análise: ${c ? c.proc + ' × ' + c.mat : '—'}\n- Tipo de problema: ${c ? c.oque : '—'}\n- Decisão apoiada: ${c && c.dec ? c.dec : '—'}\n- Na empresa: ${c ? USA[usaOf(c)] : '—'}\n- Quem decide com ela: ${c && c.quem ? c.quem : '—'}\n- Funciona? ${c ? funcTxt(c) : '—'}\n` +
-      `- Caso real parecido: ${S.an.caso || '—'}\n- Mecanismo de falha que ameaça: ${mecTxt() || '—'}\n- Pergunta em aberto: ${S.an.pergunta || '—'}`;
+      `- Por que esse: ${S.an.porque || '—'}\n- Pergunta em aberto: ${S.an.pergunta || '—'}`;
   }
   function buildReport() {
     const s = stats(), c = chosen();
@@ -288,10 +276,9 @@
     report.innerHTML = `<section class="rp1"><div class="rh"><span>Mapa da IA na sua empresa · Sessão 1</span><b>Grupo ${esc(S.grupo || '—')}</b><span>${today()}</span></div>
       ${S.integrantes ? `<p class="ri">Integrantes: ${esc(S.integrantes)}</p>` : ''}${b}
       <p class="rs">${s.n} post-its · ${s.occ} de 30 células ocupadas · processo com mais: ${esc(s.topP)} · tipo de análise com mais: ${esc(s.topM)} · já usamos ${s.usa}, não usamos ${s.nusa}, não sabemos ${s.ns} · entre os usados: medido ${s.medido}, achamos que sim ${s.acha}, não sabemos se funciona ${s.naosabe}, não funciona ${s.nao}</p></section>
-      <section class="rp2"><div class="rh"><span>Leitura do quadro e escolha</span><b>Grupo ${esc(S.grupo || '—')}</b><span>${today()}</span></div><table class="ra">
-      ${row('1 · Onde se concentram', S.an.concentra)}${row('2 · Células vazias', S.an.vazio)}${row('3 · Usamos sem saber se funciona', S.an.naosabe)}
-      ${row('4 · Problema escolhido', c ? `${c.proc} × ${c.mat} · ${c.oque}` : '')}${row('Decisão apoiada', c && c.dec)}${row('Na empresa', c ? USA[usaOf(c)] : '')}${row('Quem decide com ela', c && c.quem)}${row('Funciona?', c ? funcTxt(c) : '')}
-      ${row('Por que esse', S.an.porque)}${row('5 · Caso real parecido', S.an.caso)}${row('6 · Mecanismo de falha', mecTxt())}${row('7 · Pergunta em aberto', S.an.pergunta)}</table>
+      <section class="rp2"><div class="rh"><span>Escolha do grupo</span><b>Grupo ${esc(S.grupo || '—')}</b><span>${today()}</span></div><table class="ra">
+      ${row('Problema escolhido', c ? `${c.proc} × ${c.mat} · ${c.oque}` : '')}${row('Decisão apoiada', c && c.dec)}${row('Na empresa', c ? USA[usaOf(c)] : '')}${row('Quem decide com ela', c && c.quem)}${row('Funciona?', c ? funcTxt(c) : '')}
+      ${row('Por que esse', S.an.porque)}${row('Pergunta em aberto', S.an.pergunta)}</table>
       <p class="rs">Seminário IA aplicada a Operações, Processos e Supply Chain · COPPEAD/UFRJ · Prof. Dr. Thiago Lima</p></section>`;
   }
   $('#qz-pdf').addEventListener('click', () => {
@@ -315,8 +302,8 @@
         const d = JSON.parse(r.result); if (!Array.isArray(d.notes)) throw 0;
         S = Object.assign(blank(), d); S.an = Object.assign(blank().an, d.an || {});
         $('#qz-grupo').value = S.grupo; $('#qz-integ').value = S.integrantes;
-        ['concentra', 'vazio', 'naosabe', 'porque', 'caso', 'mecOutro', 'pergunta'].forEach(k => { $('#an-' + k).value = S.an[k] || ''; });
-        mec.value = S.an.mec || ''; syncMec(); save(); renderAll(); flash('Quadro aberto');
+        ['porque', 'pergunta'].forEach(k => { $('#an-' + k).value = S.an[k] || ''; });
+        save(); renderAll(); flash('Quadro aberto');
       } catch (x) { flash('Arquivo inválido: use um .json salvo por este quadro'); }
       e.target.value = '';
     };
@@ -327,8 +314,8 @@
     if (!armed) { armed = true; e.target.textContent = 'Clique de novo para apagar tudo'; setTimeout(() => { armed = false; e.target.textContent = 'Limpar quadro'; }, 3000); return; }
     armed = false; e.target.textContent = 'Limpar quadro';
     S = blank(); $('#qz-grupo').value = ''; $('#qz-integ').value = '';
-    ['concentra', 'vazio', 'naosabe', 'porque', 'caso', 'mecOutro', 'pergunta'].forEach(k => { $('#an-' + k).value = ''; });
-    mec.value = ''; syncMec(); save(); renderAll(); flash('Quadro limpo');
+    ['porque', 'pergunta'].forEach(k => { $('#an-' + k).value = ''; });
+    save(); renderAll(); flash('Quadro limpo');
   });
   root.querySelector('label.qz-b').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#qz-open').click(); } });
 

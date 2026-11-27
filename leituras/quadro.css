@@ -36,6 +36,7 @@
 .qz-auto div span{font-size:13px;color:var(--ink2)}
 .qz-auto p{margin:0;flex-basis:100%;font-size:14px}
 .qz-an{padding:4px 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.qz-read{grid-column:1/-1;font-size:15px;color:var(--navy)}.qz-read p{margin:2px 0 4px}.qz-read ol{margin:0;padding-left:22px;font-weight:bold}.qz-read li{margin:3px 0}
 .qz-an h3{grid-column:1/-1;margin:14px 0 4px;font-size:18px}
 .qz-an label{display:flex;flex-direction:column;gap:4px;font-weight:bold;color:var(--navy);font-size:14px;margin-top:8px}
 @media (max-width:760px){.qz-an{grid-template-columns:1fr}}
