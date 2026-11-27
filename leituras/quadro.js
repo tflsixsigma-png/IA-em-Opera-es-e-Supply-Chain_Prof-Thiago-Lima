@@ -94,7 +94,7 @@
     <h3>Escolha do grupo</h3>
     <label>Problema escolhido para as Sessões 2 e 3<select id="an-escolhido"></select></label>
     <label>Por que esse?<textarea id="an-porque" rows="2"></textarea></label>
-    <label>A pergunta que o grupo ainda não sabe responder<textarea id="an-pergunta" rows="2"></textarea></label>
+    <label>O que vocês ainda não sabem sobre esse problema? (quem decide, se funciona, quem age)<textarea id="an-pergunta" rows="2" placeholder="ex.: Usamos a previsão há dois anos; como saber se a ruptura caiu por causa dela?"></textarea></label>
   </div>
   <div class="qz-exp">
     <button type="button" class="qz-b" id="qz-pdf">Baixar PDF</button>
